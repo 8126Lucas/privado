@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de Palavras do Professor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #202A44;
+      --accent: #43E29D;
+      --bg: #F9FAFB;
+      --border: #E5E7EB;
+      --shadow: rgba(32, 42, 68, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      margin: 0;
+      display: flex;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px var(--shadow);
+      padding: 32px 28px;
+      max-width: 340px;
+      width: 100%;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: -1px;
+    }
+    .inputs {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    label {
+      font-size: .95rem;
+      color: #354069;
+      font-weight: 500;
+    }
+    input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      width: 100%;
+      background: #FAFAFA;
+      transition: border-color .2s;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      outline: none;
+      background: #fff;
+    }
+    .counter {
+      font-size: 2.7rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 8px 0 0 0;
+      letter-spacing: -2px;
+      text-align: center;
+      min-height: 62px;
+    }
+    .button-row {
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      justify-content: center;
+    }
+    button {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 1.12rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 7px var(--shadow);
+      transition: background .13s;
+    }
+    button:active {
+      background: #23b48a;
+    }
+    .reset-btn {
+      background: #F1F3F5;
+      color: var(--primary);
+      font-weight: 400;
+    }
+    .desc {
+      font-size: 0.96rem;
+      color: #8691ad;
+      text-align: center;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contador de Palavras</h1>
+    <div class="inputs">
+      <label for="prof">Professor</label>
+      <input id="prof" type="text" placeholder="Nome do professor">
+      <label for="palavra">Palavra</label>
+      <input id="palavra" type="text" placeholder="Palavra a contar">
+    </div>
+    <div class="counter" id="contador">0</div>
+    <div class="button-row">
+      <button id="mais">+1</button>
+      <button id="reset" class="reset-btn">Resetar</button>
+    </div>
+    <div class="desc" id="descricao">
+      Insira o nome do professor e a palavra.<br>
+      Clique em <b>+1</b> toda vez que ele disser a palavra.
+    </div>
+  </div>
+  <script>
+    const profInput = document.getElementById('prof');
+    const palavraInput = document.getElementById('palavra');
+    const contadorEl = document.getElementById('contador');
+    const maisBtn = document.getElementById('mais');
+    const resetBtn = document.getElementById('reset');
+    const descricaoEl = document.getElementById('descricao');
+    let count = 0;
+
+    function atualizarDescricao() {
+      const prof = profInput.value.trim();
+      const palavra = palavraInput.value.trim();
+      if (prof && palavra) {
+        descricaoEl.innerHTML = `Contando quantas vezes <b>${prof}</b> diz <b>“${palavra}”</b>.`;
+      } else {
+        descricaoEl.innerHTML = `Insira o nome do professor e a palavra.<br>
+        Clique em <b>+1</b> toda vez que ele disser a palavra.`;
+      }
+    }
+
+    profInput.addEventListener('input', atualizarDescricao);
+    palavraInput.addEventListener('input', atualizarDescricao);
+
+    maisBtn.addEventListener('click', () => {
+      count++;
+      contadorEl.textContent = count;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      contadorEl.textContent = count;
+    });
+  </script>
+</body>
+</html>
